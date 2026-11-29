@@ -213,15 +213,11 @@ extension _M3EMenuPopupLayout<T> on _M3EMenuPopupState<T> {
       );
     }
 
-    final Widget body = RawScrollbar(
+    final Widget body = ListView(
       controller: _scroll,
-      thumbVisibility: true,
-      child: ListView(
-        controller: _scroll,
-        padding: EdgeInsets.all(shadowPad),
-        shrinkWrap: true,
-        children: painted,
-      ),
+      padding: EdgeInsets.all(shadowPad),
+      shrinkWrap: true,
+      children: painted,
     );
 
     return M3EMenuKeyScope(
