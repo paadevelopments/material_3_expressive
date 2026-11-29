@@ -43,6 +43,7 @@ Setup: wrap the app in `M3EMaterialApp(data: M3EThemeData.light(seedColor: ...),
 - [M3ECarousel](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3ecarousel): Multi-browse, uncontained, multi-aspect, hero and full-screen carousels, horizontal or vertical (`axis`).
 - [M3EListItem](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3elistitem): List row with a headline, supporting text, and leading and trailing slots.
 - [M3EList](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3elist): The list widget, with segmented (default) or standard corners.
+- [M3ESwipeToDismissBox](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3eswipetodismissbox): A generic dismissible container whose content slides over a background.
 - [M3ESelection](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3eselection): Multi-select host: an `M3ESelectionAppBar` swaps its `idle` bar for a contextual bar with a count, select-all and `actions` while rows are selected, over any list body.
 - [M3EDivider](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3edivider): 1 outline variant line, full width unless `inset` or `outerMargin` is set, horizontal or vertical.
 - [M3EDialog](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3edialog): Basic and full-screen dialogs.

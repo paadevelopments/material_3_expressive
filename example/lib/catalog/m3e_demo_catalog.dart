@@ -40,8 +40,9 @@ import '../pages/playground/view/focus_ring_playground.dart';
 import '../pages/playground/view/lists_playground.dart';
 import '../pages/playground/view/selection_playground.dart';
 import '../pages/playground/view/shapes_playground.dart';
-import '../pages/playground/view/typography_playground.dart';
 import '../pages/playground/view/side_sheet_playground.dart';
+import '../pages/playground/view/swipe_to_dismiss_playground.dart';
+import '../pages/playground/view/typography_playground.dart';
 import 'm3e_demo_entry.dart';
 import 'm3e_demo_section.dart';
 
@@ -224,6 +225,14 @@ abstract final class M3EDemoCatalog {
       icon: M3EIcons.list,
       section: M3EDemoSection.viewSection,
       playgroundBuilder: (_) => const ListsPlayground(),
+    ),
+    M3EDemoEntry(
+      id: 'swipe_to_dismiss',
+      title: 'Swipe to dismiss',
+      subtitle: 'Sliding content over a background',
+      icon: M3EIcons.gesture,
+      section: M3EDemoSection.viewSection,
+      playgroundBuilder: (_) => const SwipeToDismissPlayground(),
     ),
     M3EDemoEntry(
       id: 'selection',

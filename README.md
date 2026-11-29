@@ -836,6 +836,44 @@ M3EList(
 Keyboard: the list is one Tab stop. Arrows move through rows, row actions and
 sub-rows. Space or Enter activates.
 
+#### M3ESwipeToDismissBox
+
+A generic dismissible container whose content slides over a background. Start
+and end are logical directions (right-to-left aware), the positional threshold
+is **56**, and a **125** logical-pixel-per-second fling dismisses early.
+`M3ESwipeToDismissBoxState` exposes the live values plus `dismiss` / `reset` /
+`snapTo`, and `onDismiss` fires when the box settles dismissed. The background
+is sized to the content, so swiping does not shift layout.
+
+```dart
+final state = M3ESwipeToDismissBoxState();
+
+M3ESwipeToDismissBox(
+  state: state,
+  backgroundContent: ColoredBox(
+    color: M3ETheme.of(context).colorScheme.errorContainer,
+    child: const Align(
+      alignment: Alignment.centerRight,
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Icon(M3EIcons.delete),
+      ),
+    ),
+  ),
+  content: const M3ECard(
+    variant: M3ECardVariant.filled,
+    headline: 'Swipe to dismiss',
+  ),
+  onDismiss: (direction) {},
+);
+
+// Programmatic dismissal and reset.
+state.dismiss(M3ESwipeToDismissBoxValue.endToStart);
+state.reset();
+```
+
+Keyboard: None; dismissal uses pointer swipes or the state API.
+
 #### M3ESelection
 
 Multi-select host: an `M3ESelectionAppBar` swaps its `idle` bar for a
