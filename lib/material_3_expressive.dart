@@ -28,6 +28,7 @@ export 'components/navigation_rail/m3e_navigation_rail.dart';
 export 'components/progress_indicators/m3e_progress_indicators.dart';
 export 'components/radio_button/m3e_radio_button.dart';
 export 'components/refresh_indicator/m3e_refresh_indicator.dart';
+export 'components/scrollbar/m3e_scrollbar.dart';
 export 'components/search/m3e_search.dart';
 export 'components/segmented_buttons/m3e_segmented_buttons.dart';
 export 'components/selection/m3e_selection.dart';

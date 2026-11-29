@@ -27,6 +27,7 @@ import '../../components/navigation_rail/styles/m3e_navigation_rail_theme.dart';
 import '../../components/progress_indicators/styles/m3e_progress_indicator_theme.dart';
 import '../../components/radio_button/styles/m3e_radio_theme.dart';
 import '../../components/refresh_indicator/styles/m3e_refresh_indicator_theme.dart';
+import '../../components/scrollbar/styles/m3e_scrollbar_theme.dart';
 import '../../components/search/styles/m3e_search_bar_theme.dart';
 import '../../components/search/styles/m3e_search_view_theme.dart';
 import '../../components/segmented_buttons/styles/m3e_segmented_button_theme.dart';
@@ -90,6 +91,7 @@ class M3EThemeData {
     this.progressIndicatorTheme = M3EProgressIndicatorTheme.defaults,
     this.radioTheme = M3ERadioTheme.defaults,
     this.refreshIndicatorTheme = M3ERefreshIndicatorTheme.defaults,
+    this.scrollbarTheme = M3EScrollbarTheme.defaults,
     this.searchBarTheme = M3ESearchBarTheme.defaults,
     this.searchViewTheme = M3ESearchViewTheme.defaults,
     this.segmentedButtonTheme = M3ESegmentedButtonTheme.defaults,
@@ -290,6 +292,9 @@ class M3EThemeData {
   /// Refresh indicator component theme.
   final M3ERefreshIndicatorTheme refreshIndicatorTheme;
 
+  /// Scrollbar component theme.
+  final M3EScrollbarTheme scrollbarTheme;
+
   /// Search bar component theme.
   final M3ESearchBarTheme searchBarTheme;
 
@@ -390,6 +395,7 @@ class M3EThemeData {
     M3EProgressIndicatorTheme? progressIndicatorTheme,
     M3ERadioTheme? radioTheme,
     M3ERefreshIndicatorTheme? refreshIndicatorTheme,
+    M3EScrollbarTheme? scrollbarTheme,
     M3ESearchBarTheme? searchBarTheme,
     M3ESearchViewTheme? searchViewTheme,
     M3ESegmentedButtonTheme? segmentedButtonTheme,
@@ -449,6 +455,7 @@ class M3EThemeData {
     progressIndicatorTheme: progressIndicatorTheme,
     radioTheme: radioTheme,
     refreshIndicatorTheme: refreshIndicatorTheme,
+    scrollbarTheme: scrollbarTheme,
     searchBarTheme: searchBarTheme,
     searchViewTheme: searchViewTheme,
     segmentedButtonTheme: segmentedButtonTheme,

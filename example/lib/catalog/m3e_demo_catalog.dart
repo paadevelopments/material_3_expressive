@@ -40,6 +40,7 @@ import '../pages/playground/view/focus_ring_playground.dart';
 import '../pages/playground/view/lists_playground.dart';
 import '../pages/playground/view/selection_playground.dart';
 import '../pages/playground/view/shapes_playground.dart';
+import '../pages/playground/view/scrollbars_playground.dart';
 import '../pages/playground/view/typography_playground.dart';
 import '../pages/playground/view/side_sheet_playground.dart';
 import 'm3e_demo_entry.dart';
@@ -240,6 +241,14 @@ abstract final class M3EDemoCatalog {
       icon: M3EIcons.horizontal_rule,
       section: M3EDemoSection.viewSection,
       playgroundBuilder: (_) => const DividersPlayground(),
+    ),
+    M3EDemoEntry(
+      id: 'scrollbar',
+      title: 'Scrollbar',
+      subtitle: 'Non-interactive and interactive overlay',
+      icon: M3EIcons.swipe_vertical,
+      section: M3EDemoSection.viewSection,
+      playgroundBuilder: (_) => const ScrollbarsPlayground(),
     ),
     M3EDemoEntry(
       id: 'shapes',

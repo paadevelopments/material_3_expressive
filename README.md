@@ -877,6 +877,43 @@ const M3EDivider();
 const M3EDivider(axis: M3EDividerAxis.vertical);
 ```
 
+#### M3EScrollbar
+
+Overlay scrollbar for vertical or horizontal scrollables, without adding a
+gutter. Non-interactive is **4** thick with **0** cross-axis inset; interactive
+is **8** thick with **2** inset and adds thumb dragging and track presses. Both
+use a **24** minimum thumb, **2** main-axis inset, an `outline` thumb at **70%**
+idle / **80%** hovered / **95%** active, and a **250ms** fade after **400ms**.
+Customize it on `M3EScrollbarTheme`, or override colors per instance.
+
+```dart
+final controller = ScrollController();
+
+M3EScrollbar.nonInteractive(
+  controller: controller,
+  child: ListView.builder(
+    itemCount: 40,
+    itemBuilder: (context, index) => M3EListItem(headline: 'Item $index'),
+  ),
+);
+
+M3EScrollbar.interactive(
+  controller: controller,
+  onThumbDrag: (double fraction) {
+    controller.jumpTo(fraction * controller.position.maxScrollExtent);
+  },
+  onTrackPress: (double fraction) {
+    controller.jumpTo(fraction * controller.position.maxScrollExtent);
+  },
+  child: ListView.builder(
+    itemCount: 40,
+    itemBuilder: (context, index) => M3EListItem(headline: 'Item $index'),
+  ),
+);
+```
+
+Keyboard: None; the scrollbar follows the scrollable's scrolling keys.
+
 #### M3EDialog
 
 Basic and full-screen dialogs. A basic dialog is **280–560** wide on

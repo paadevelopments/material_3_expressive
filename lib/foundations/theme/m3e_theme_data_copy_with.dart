@@ -36,6 +36,7 @@ M3EThemeData _m3eDeriveDarkTemplate(M3EThemeData source) {
     progressIndicatorTheme: source.progressIndicatorTheme,
     radioTheme: source.radioTheme,
     refreshIndicatorTheme: source.refreshIndicatorTheme,
+    scrollbarTheme: source.scrollbarTheme,
     searchBarTheme: source.searchBarTheme,
     searchViewTheme: source.searchViewTheme,
     segmentedButtonTheme: source.segmentedButtonTheme,
@@ -98,6 +99,7 @@ M3EThemeData _m3eCopyThemeData(
   M3EProgressIndicatorTheme? progressIndicatorTheme,
   M3ERadioTheme? radioTheme,
   M3ERefreshIndicatorTheme? refreshIndicatorTheme,
+  M3EScrollbarTheme? scrollbarTheme,
   M3ESearchBarTheme? searchBarTheme,
   M3ESearchViewTheme? searchViewTheme,
   M3ESegmentedButtonTheme? segmentedButtonTheme,
@@ -167,6 +169,7 @@ M3EThemeData _m3eCopyThemeData(
     radioTheme: radioTheme ?? source.radioTheme,
     refreshIndicatorTheme:
         refreshIndicatorTheme ?? source.refreshIndicatorTheme,
+    scrollbarTheme: scrollbarTheme ?? source.scrollbarTheme,
     searchBarTheme: searchBarTheme ?? source.searchBarTheme,
     searchViewTheme: searchViewTheme ?? source.searchViewTheme,
     segmentedButtonTheme: segmentedButtonTheme ?? source.segmentedButtonTheme,
