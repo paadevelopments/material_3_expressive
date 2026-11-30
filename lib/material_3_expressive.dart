@@ -36,6 +36,7 @@ export 'components/side_sheets/m3e_side_sheets.dart';
 export 'components/sliders/m3e_sliders.dart';
 export 'components/snackbar/m3e_snackbar.dart';
 export 'components/split_buttons/m3e_split_buttons.dart';
+export 'components/swipe_to_dismiss/m3e_swipe_to_dismiss_box.dart';
 export 'components/switch_control/m3e_switch_control.dart';
 export 'components/tabs/m3e_tabs.dart';
 export 'components/text_fields/m3e_text_fields.dart';
