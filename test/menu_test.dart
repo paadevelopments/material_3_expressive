@@ -95,8 +95,8 @@ void main() {
     _multiSelectRebuildsAnchor,
   );
   testWidgets(
-    'a scrolling menu uses dividers instead of gaps',
-    _scrollingMenuUsesDividers,
+    'a scrolling menu uses dividers and draws no scrollbar',
+    _scrollingMenuUsesDividersWithoutScrollbar,
   );
   testWidgets(
     'grouped menus keep a gap when they do not scroll',
@@ -508,7 +508,9 @@ Future<void> _multiSelectRebuildsAnchor(WidgetTester tester) async {
   expect(find.text('Beta'), findsOneWidget);
 }
 
-Future<void> _scrollingMenuUsesDividers(WidgetTester tester) async {
+Future<void> _scrollingMenuUsesDividersWithoutScrollbar(
+  WidgetTester tester,
+) async {
   await tester.pumpWidget(
     _host(
       Builder(
@@ -549,11 +551,10 @@ Future<void> _scrollingMenuUsesDividers(WidgetTester tester) async {
   await _settleSpring(tester);
 
   expect(find.byType(M3EMenuDividerWidget), findsOneWidget);
-  final RawScrollbar bar = tester.widget<RawScrollbar>(
-    find.byType(RawScrollbar),
-  );
-  expect(bar.thumbVisibility, isTrue);
-  expect(bar.controller!.position.maxScrollExtent, greaterThan(0));
+  // Menu surfaces scroll without a scrollbar.
+  expect(find.byType(RawScrollbar), findsNothing);
+  final ListView list = tester.widget<ListView>(find.byType(ListView));
+  expect(list.controller!.position.maxScrollExtent, greaterThan(0));
 }
 
 Future<void> _groupedMenusKeepGapWhenNotScrolling(WidgetTester tester) async {
