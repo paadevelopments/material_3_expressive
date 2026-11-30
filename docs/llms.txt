@@ -46,6 +46,7 @@ Setup: wrap the app in `M3EMaterialApp(data: M3EThemeData.light(seedColor: ...),
 - [M3ESwipeToDismissBox](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3eswipetodismissbox): A generic dismissible container whose content slides over a background.
 - [M3ESelection](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3eselection): Multi-select host: an `M3ESelectionAppBar` swaps its `idle` bar for a contextual bar with a count, select-all and `actions` while rows are selected, over any list body.
 - [M3EDivider](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3edivider): 1 outline variant line, full width unless `inset` or `outerMargin` is set, horizontal or vertical.
+- [M3EScrollbar](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3escrollbar): Overlay scrollbar for vertical or horizontal scrollables, without adding a gutter.
 - [M3EDialog](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3edialog): Basic and full-screen dialogs.
 - [M3EBottomSheet](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3ebottomsheet): Modal and standard bottom sheets, full width up to 640, on surface container low, with 28 top corners and a 32×4 drag handle.
 - [M3ESideSheet](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3esidesheet): Modal and standard side sheets on the end edge, 256 wide (up to 400).

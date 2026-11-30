@@ -760,8 +760,8 @@ Customize it on `M3ECardTheme`.
 M3ECard(
   variant: M3ECardVariant.outlined,
   media: Image.network(imageUrl, fit: BoxFit.cover),
-  headline: const Text('Weekend trip'),
-  supportingText: const Text('12 photos · 3 people'),
+  headline: 'Weekend trip',
+  supportingText: '12 photos · 3 people',
   actions: M3EButton.text(onPressed: () {}, child: const Text('Share')),
   onPressed: () {},
 );
