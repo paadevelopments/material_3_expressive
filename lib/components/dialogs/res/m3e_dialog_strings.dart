@@ -12,6 +12,9 @@ abstract final class M3EDialogStrings {
   /// Scrim barrier label.
   static const String dismiss = 'Dismiss';
 
+  /// Accessibility label for a dialog with no headline.
+  static const String dialog = 'Dialog';
+
   /// Full-screen route barrier label.
   static const String fullScreen = 'Full screen dialog';
 

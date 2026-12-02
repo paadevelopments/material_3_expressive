@@ -68,6 +68,7 @@ class _DialogsPlaygroundState extends PlaygroundState<DialogsPlayground> {
     for (final _DialogKind k in _DialogKind.values) k: k.defaultTitle,
   };
   String _content = 'This will restore all settings to their default values.';
+  bool _showTitle = true;
   bool _showIcon = true;
   bool _subhead = false;
   bool _topDivider = false;
@@ -112,7 +113,12 @@ class _DialogsPlaygroundState extends PlaygroundState<DialogsPlayground> {
     final String icon = _showIcon
         ? '\n    icon: const Icon(M3EIcons.error),'
         : '';
-    final String lines = _truncateTitle ? '\n    titleMaxLines: 1,' : '';
+    final String title = _showTitle
+        ? '\n    title: ${playDartString(_title)},'
+        : '';
+    final String lines = _showTitle && _truncateTitle
+        ? '\n    titleMaxLines: 1,'
+        : '';
     final String subhead = _subhead
         ? "\n    subhead: 'Applies to every device',"
         : '';
@@ -124,8 +130,7 @@ class _DialogsPlaygroundState extends PlaygroundState<DialogsPlayground> {
     return '''
 M3EDialog.show<void>(
   context,$_barrierArg$_positionArg
-  dialog: M3EDialog(
-    title: ${playDartString(_title)},$icon$subhead$lines
+  dialog: M3EDialog($title$icon$subhead$lines
     content: Text(${playDartString(_content)}),$top$bottom$leading
     actions: <Widget>[
       M3EButton.text(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
@@ -238,7 +243,7 @@ M3EFab(
       barrierDismissible: _barrierDismissible,
       position: _position,
       dialog: M3EDialog(
-        title: _title,
+        title: _showTitle ? _title : null,
         icon: _showIcon ? const Icon(M3EIcons.error) : null,
         subhead: _subhead ? 'Applies to every device' : null,
         titleMaxLines: _truncateTitle ? 1 : null,
@@ -419,16 +424,18 @@ M3EFab(
 
   List<Widget> get _kindControls => switch (_kind) {
     _DialogKind.basic => <Widget>[
-      _titleField,
+      _switch('Headline', _showTitle, (bool v) => _showTitle = v),
+      if (_showTitle) _titleField,
       _contentField,
       _switch('Show icon', _showIcon, (bool v) => _showIcon = v),
       _switch('Subhead', _subhead, (bool v) => _subhead = v),
       _switch('Long content (scrolls)', _longContent, (bool v) {
         _longContent = v;
       }),
-      _switch('Truncate headline (1 line)', _truncateTitle, (bool v) {
-        _truncateTitle = v;
-      }),
+      if (_showTitle)
+        _switch('Truncate headline (1 line)', _truncateTitle, (bool v) {
+          _truncateTitle = v;
+        }),
       _switch('Top divider', _topDivider, (bool v) => _topDivider = v),
       _switch('Bottom divider', _bottomDivider, (bool v) {
         _bottomDivider = v;

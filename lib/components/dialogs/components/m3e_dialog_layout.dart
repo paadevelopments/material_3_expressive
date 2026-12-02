@@ -11,7 +11,7 @@ extension _M3EDialogLayout on M3EDialog {
       namesRoute: true,
       explicitChildNodes: true,
       role: SemanticsRole.alertDialog,
-      label: semanticLabel ?? title,
+      label: semanticLabel ?? title ?? M3EDialogStrings.dialog,
       child: Container(
         constraints: BoxConstraints(
           minWidth: dialogTheme.minWidth,
@@ -44,19 +44,21 @@ extension _M3EDialogLayout on M3EDialog {
   List<Widget> _buildChildren(M3EThemeData theme) {
     final M3EDialogTheme dialogTheme = theme.dialogTheme;
     final EdgeInsets padding = dialogTheme.padding;
+    final bool hasHeader = title != null || icon != null || subhead != null;
     final hasContent = content != null;
     final bool hasActions = actions.isNotEmpty || leadingAction != null;
-    final bool showTop = topDivider && (hasContent || hasActions);
+    final bool showTop = hasHeader && topDivider && (hasContent || hasActions);
     final bool showBottom = bottomDivider && hasActions;
     final double headerBottom = !(hasContent || hasActions)
         ? padding.bottom
         : (hasContent || showTop ? dialogTheme.gapAfterTitle : 0);
 
     return <Widget>[
-      Padding(
-        padding: padding.copyWith(bottom: headerBottom),
-        child: _buildHeader(theme),
-      ),
+      if (hasHeader)
+        Padding(
+          padding: padding.copyWith(bottom: headerBottom),
+          child: _buildHeader(theme),
+        ),
       if (showTop) _divider(theme),
       if (hasContent)
         Flexible(
@@ -67,7 +69,9 @@ extension _M3EDialogLayout on M3EDialog {
                 contentPadding ??
                 EdgeInsets.fromLTRB(
                   padding.left,
-                  showTop ? dialogTheme.gapAfterTitle : 0,
+                  !hasHeader
+                      ? padding.top
+                      : (showTop ? dialogTheme.gapAfterTitle : 0),
                   padding.right,
                   hasActions
                       ? (showBottom ? dialogTheme.gapBeforeActions : 0)
@@ -82,7 +86,11 @@ extension _M3EDialogLayout on M3EDialog {
       if (showBottom) _divider(theme),
       if (hasActions)
         Padding(
-          padding: padding.copyWith(top: dialogTheme.gapBeforeActions),
+          padding: padding.copyWith(
+            top: hasHeader || hasContent
+                ? dialogTheme.gapBeforeActions
+                : padding.top,
+          ),
           child: M3EDialogActions(
             actions: actions,
             leadingAction: leadingAction,
@@ -95,6 +103,7 @@ extension _M3EDialogLayout on M3EDialog {
     final M3EDialogTheme dialogTheme = theme.dialogTheme;
     final M3EDialogAppearance appearance = dialogTheme.appearance;
     final TextAlign align = icon == null ? TextAlign.start : TextAlign.center;
+    final bool hasText = title != null || subhead != null;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: icon == null
@@ -109,14 +118,15 @@ extension _M3EDialogLayout on M3EDialog {
             ),
             child: icon!,
           ),
-          SizedBox(height: dialogTheme.gapAfterIcon),
+          if (hasText) SizedBox(height: dialogTheme.gapAfterIcon),
         ],
-        M3EDialogHeadline(
-          text: title,
-          style: appearance.resolveHeadline(theme),
-          textAlign: align,
-          maxLines: titleMaxLines,
-        ),
+        if (title != null)
+          M3EDialogHeadline(
+            text: title!,
+            style: appearance.resolveHeadline(theme),
+            textAlign: align,
+            maxLines: titleMaxLines,
+          ),
         if (subhead != null)
           Text(
             subhead!,
