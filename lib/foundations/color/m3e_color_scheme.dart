@@ -51,8 +51,6 @@ class M3EColorScheme {
     required this.shadow,
     required this.scrim,
     required this.surfaceTint,
-    required this.emphasis,
-    required this.onEmphasis,
     required this.info,
     required this.success,
     required this.warning,
@@ -74,8 +72,8 @@ class M3EColorScheme {
 
   /// Adapts a framework [ColorScheme] into an [M3EColorScheme].
   ///
-  /// The expressive/semantic roles (`emphasis`, `info`, `success`, `warning`,
-  /// `danger`, `surfaceStrong`, `outlineStrong`) mirror the token logic from
+  /// The semantic roles (`info`, `success`, `warning`, `danger`,
+  /// `surfaceStrong`, `outlineStrong`) mirror the token logic from
   /// the `m3e_design` package, derived from the base scheme.
   factory M3EColorScheme.fromColorScheme(ColorScheme scheme) {
     final isDark = scheme.brightness == Brightness.dark;
@@ -85,8 +83,6 @@ class M3EColorScheme {
     );
     return M3EColorScheme(
       brightness: scheme.brightness,
-      emphasis: scheme.primary,
-      onEmphasis: scheme.onPrimary,
       info: scheme.tertiary,
       success: isDark ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
       warning: isDark ? const Color(0xFFFFB74D) : const Color(0xFFEF6C00),
@@ -257,12 +253,6 @@ class M3EColorScheme {
   /// Tint applied for elevation overlays.
   final Color surfaceTint;
 
-  /// High-emphasis accent (defaults to [primary]).
-  final Color emphasis;
-
-  /// Content color on top of [emphasis].
-  final Color onEmphasis;
-
   /// Informational semantic role (defaults to [tertiary]).
   final Color info;
 
@@ -321,8 +311,6 @@ class M3EColorScheme {
     Color? shadow,
     Color? scrim,
     Color? surfaceTint,
-    Color? emphasis,
-    Color? onEmphasis,
     Color? info,
     Color? success,
     Color? warning,
@@ -369,8 +357,6 @@ class M3EColorScheme {
       shadow: shadow ?? this.shadow,
       scrim: scrim ?? this.scrim,
       surfaceTint: surfaceTint ?? this.surfaceTint,
-      emphasis: emphasis ?? this.emphasis,
-      onEmphasis: onEmphasis ?? this.onEmphasis,
       info: info ?? this.info,
       success: success ?? this.success,
       warning: warning ?? this.warning,

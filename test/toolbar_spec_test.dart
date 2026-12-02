@@ -64,8 +64,6 @@ void _toolbarColorRolesFollowTheScheme() {
   expect(standard.selectedContent, scheme.onSecondaryContainer);
   expect(standard.fabContainer, scheme.secondaryContainer);
   expect(standard.fabContent, scheme.onSecondaryContainer);
-  expect(standard.emphasisContainer, scheme.primary);
-  expect(standard.emphasisContent, scheme.onPrimary);
   expect(
     standard.disabledContent,
     scheme.onSurface.withValues(alpha: M3EToolbarTokens.disabledContentAlpha),

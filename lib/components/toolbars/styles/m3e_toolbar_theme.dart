@@ -20,8 +20,6 @@ class M3EToolbarColors {
     required this.fabContent,
     this.selectedContainer,
     this.selectedContent,
-    this.emphasisContainer,
-    this.emphasisContent,
     this.disabledContent,
   });
 
@@ -43,12 +41,6 @@ class M3EToolbarColors {
 
   /// Selected toggle icon and label.
   final Color? selectedContent;
-
-  /// Single filled emphasis action (primary).
-  final Color? emphasisContainer;
-
-  /// Icon and label on the filled emphasis action.
-  final Color? emphasisContent;
 
   /// Disabled icon and label (on-surface at 0.38).
   final Color? disabledContent;
@@ -246,8 +238,6 @@ class M3EToolbarTheme extends M3EThemeExtension<M3EToolbarTheme> {
           fabContent: scheme.onSecondaryContainer,
           selectedContainer: scheme.secondaryContainer,
           selectedContent: scheme.onSecondaryContainer,
-          emphasisContainer: scheme.primary,
-          emphasisContent: scheme.onPrimary,
           disabledContent: scheme.onSurface.withValues(
             alpha: M3EToolbarTokens.disabledContentAlpha,
           ),
@@ -260,8 +250,6 @@ class M3EToolbarTheme extends M3EThemeExtension<M3EToolbarTheme> {
           fabContent: scheme.onTertiaryContainer,
           selectedContainer: scheme.surfaceContainer,
           selectedContent: scheme.onSurface,
-          emphasisContainer: scheme.primary,
-          emphasisContent: scheme.onPrimary,
           disabledContent: scheme.onSurface.withValues(
             alpha: M3EToolbarTokens.disabledContentAlpha,
           ),
