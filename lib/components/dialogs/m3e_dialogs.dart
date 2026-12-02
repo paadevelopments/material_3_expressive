@@ -46,7 +46,7 @@ part 'components/m3e_selection_dialog.dart';
 class M3EDialog extends StatelessWidget {
   /// M3EDialog.
   const M3EDialog({
-    required this.title,
+    this.title,
     this.icon,
     this.content,
     this.contentPadding,
@@ -61,8 +61,10 @@ class M3EDialog extends StatelessWidget {
     super.key,
   });
 
-  /// Headline. Also the dialog's accessibility label.
-  final String title;
+  /// Optional headline. Also the dialog's accessibility label.
+  ///
+  /// Null omits the headline, so the content starts at the top padding.
+  final String? title;
 
   /// Optional hero icon. Centres the headline when set.
   final Widget? icon;
@@ -98,7 +100,7 @@ class M3EDialog extends StatelessWidget {
   /// headline expands on tap.
   final int? titleMaxLines;
 
-  /// Null uses [title].
+  /// Null uses [title], or a generic "Dialog" label when there is no title.
   final String? semanticLabel;
 
   /// Presents a basic dialog and completes with the popped result.

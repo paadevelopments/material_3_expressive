@@ -956,8 +956,8 @@ Keyboard: None; the scrollbar follows the scrollable's scrolling keys.
 
 Basic and full-screen dialogs. A basic dialog is **280–560** wide on
 **surface container high**, with **28** corners and **24** padding, over a
-**0.32** scrim. The headline and actions stay pinned while content scrolls.
-`showAdaptive` is full-screen below **600**. Customize it on `M3EDialogTheme`.
+**0.32** scrim. The headline is optional, and it and the actions stay pinned
+while content scrolls. `showAdaptive` is full-screen below **600**. Customize it on `M3EDialogTheme`.
 
 ```dart
 M3EDialog.show<void>(

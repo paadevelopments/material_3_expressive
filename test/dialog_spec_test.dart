@@ -29,6 +29,7 @@ void main() {
   testWidgets('caller and built-in actions share one style', _sameActions);
   testWidgets('full-screen header extends under the status bar', _underBars);
   testWidgets('full-screen bars clear system bars edge-to-edge', _edgeToEdge);
+  testWidgets('headline is optional', _noHeadline);
 }
 
 Future<BuildContext> _pump(WidgetTester tester, Size size) async {
@@ -575,4 +576,69 @@ Future<void> _edgeToEdge(WidgetTester tester) async {
   expect(tester.getRect(find.text('Create')).bottom, lessThan(800 - 30));
   expect(tester.getRect(find.text('Edge')).top, greaterThan(40));
   expect(find.byType(M3EDivider), findsNothing);
+}
+
+Finder _surface(Finder child) => find.ancestor(
+  of: child,
+  matching: find.byWidgetPredicate(
+    (Widget w) =>
+        w is Container &&
+        w.decoration is BoxDecoration &&
+        (w.decoration! as BoxDecoration).color ==
+            _theme.colorScheme.surfaceContainerHigh,
+  ),
+);
+
+Future<void> _noHeadline(WidgetTester tester) async {
+  final SemanticsHandle handle = tester.ensureSemantics();
+  final BuildContext context = await _pump(tester, const Size(800, 800));
+
+  // No headline: content starts at the top padding and the dialog keeps a
+  // generic accessible name.
+  M3EDialog.show<void>(
+    context,
+    dialog: M3EDialog(
+      content: const Text('Body'),
+      actions: <Widget>[_textButton('Cancel', () {})],
+    ),
+  );
+  await tester.pumpAndSettle();
+  final Rect body = tester.getRect(find.text('Body'));
+  expect(
+    body.top - tester.getRect(_surface(find.text('Body'))).top,
+    moreOrLessEquals(24),
+  );
+  final SemanticsNode node = tester.getSemantics(
+    find.bySemanticsLabel('Dialog').first,
+  );
+  expect(node.role, SemanticsRole.alertDialog);
+  Navigator.of(context).pop();
+  await tester.pumpAndSettle();
+
+  // Icon without a headline: content follows the icon after the title gap.
+  M3EDialog.show<void>(
+    context,
+    dialog: const M3EDialog(icon: Icon(M3EIcons.error), content: Text('Body')),
+  );
+  await tester.pumpAndSettle();
+  final Rect icon = tester.getRect(find.byType(Icon));
+  expect(
+    tester.getRect(find.text('Body')).top - icon.bottom,
+    moreOrLessEquals(16),
+  );
+  Navigator.of(context).pop();
+  await tester.pumpAndSettle();
+
+  // Actions only: the actions keep the dialog's top padding.
+  M3EDialog.show<void>(
+    context,
+    dialog: M3EDialog(actions: <Widget>[_textButton('OK', () {})]),
+  );
+  await tester.pumpAndSettle();
+  final Finder action = find.widgetWithText(M3EButton, 'OK');
+  expect(
+    tester.getRect(action).top - tester.getRect(_surface(action)).top,
+    moreOrLessEquals(24),
+  );
+  handle.dispose();
 }
