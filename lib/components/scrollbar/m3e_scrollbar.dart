@@ -414,22 +414,11 @@ class _M3EScrollbarState extends State<M3EScrollbar>
     return (thumbStart.clamp(0.0, travel) / travel).clamp(0.0, 1.0);
   }
 
-  void _handleHover(PointerHoverEvent event) {
-    final M3EScrollbarGeometry? geometry = _currentGeometry();
-    final bool inThumb =
-        geometry != null &&
-        geometry.isVisible &&
-        _isPointInThumb(event.localPosition, geometry);
-    _keepVisible();
-    if (!_isHoveringTrack || _isHoveringThumb != inThumb) {
-      setState(() {
-        _isHoveringTrack = true;
-        _isHoveringThumb = inThumb;
-      });
-    }
-  }
+  void _handleHover(PointerHoverEvent event) => _updateHover(event);
 
-  void _handleEnter(PointerEnterEvent event) {
+  void _handleEnter(PointerEnterEvent event) => _updateHover(event);
+
+  void _updateHover(PointerEvent event) {
     final M3EScrollbarGeometry? geometry = _currentGeometry();
     final bool inThumb =
         geometry != null &&
@@ -503,19 +492,9 @@ class _M3EScrollbarState extends State<M3EScrollbar>
     _keepVisible();
     final double axis = _axisPosition(event.localPosition, geometry);
 
-    double? dragOffset = _dragStartOffsetInThumb;
+    final double? dragOffset = _resolveDragOffset(geometry);
     if (dragOffset == null) {
-      final double? pressAxis = _trackPressAxis;
-      if (pressAxis == null) {
-        return;
-      }
-      final double start = geometry.thumbStartOnTrack;
-      if (pressAxis < start || pressAxis > start + geometry.thumbExtent) {
-        return;
-      }
-      dragOffset = (pressAxis - start).clamp(0.0, geometry.thumbExtent);
-      _dragStartOffsetInThumb = dragOffset;
-      _trackPressAxis = null;
+      return;
     }
 
     if (!_isDragged) {
@@ -526,6 +505,27 @@ class _M3EScrollbarState extends State<M3EScrollbar>
       geometry.maxThumbOffset,
     );
     widget.onThumbDrag!(_fractionForThumbStart(targetStart, geometry));
+  }
+
+  /// Grab offset inside the thumb for the current drag. After a track press,
+  /// the drag starts once the thumb has moved under the press point.
+  double? _resolveDragOffset(M3EScrollbarGeometry geometry) {
+    final double? dragOffset = _dragStartOffsetInThumb;
+    if (dragOffset != null) {
+      return dragOffset;
+    }
+    final double? pressAxis = _trackPressAxis;
+    if (pressAxis == null) {
+      return null;
+    }
+    final double start = geometry.thumbStartOnTrack;
+    if (pressAxis < start || pressAxis > start + geometry.thumbExtent) {
+      return null;
+    }
+    final double offset = (pressAxis - start).clamp(0.0, geometry.thumbExtent);
+    _dragStartOffsetInThumb = offset;
+    _trackPressAxis = null;
+    return offset;
   }
 
   void _handlePointerEnd(PointerEvent event) {
@@ -596,40 +596,39 @@ class _M3EScrollbarState extends State<M3EScrollbar>
       return const SizedBox.shrink();
     }
     final M3EScrollbarTheme scrollbarTheme = theme.scrollbarTheme;
-    final M3EColorScheme scheme = theme.colorScheme;
-    final M3EScrollbarColors? customColors = widget.colors;
-    final Color thumbColor;
-    if (!widget.isInteractive) {
-      thumbColor = widget.thumbColor ?? scrollbarTheme.idleThumbColor(scheme);
-    } else if (_isDragged) {
-      thumbColor =
-          customColors?.draggedThumbColor ??
-          scrollbarTheme.draggedThumbColor(scheme);
-    } else if (_isPressed) {
-      thumbColor =
-          customColors?.pressedThumbColor ??
-          scrollbarTheme.pressedThumbColor(scheme);
-    } else if (_isHoveringThumb) {
-      thumbColor =
-          customColors?.hoveredThumbColor ??
-          scrollbarTheme.hoveredThumbColor(scheme);
-    } else {
-      thumbColor =
-          customColors?.thumbColor ?? scrollbarTheme.idleThumbColor(scheme);
-    }
     final Color trackColor = widget.isInteractive
-        ? customColors?.trackColor ?? scrollbarTheme.resolvedTrackColor
+        ? widget.colors?.trackColor ?? scrollbarTheme.resolvedTrackColor
         : widget.trackColor ?? scrollbarTheme.resolvedTrackColor;
 
     return CustomPaint(
       size: Size.infinite,
       painter: M3EScrollbarPainter(
         geometry: geometry,
-        thumbColor: thumbColor,
+        thumbColor: _thumbColor(scrollbarTheme, theme.colorScheme),
         trackColor: trackColor,
         opacity: widget.isFadeEnabled ? _fade.value : 1,
       ),
     );
+  }
+
+  Color _thumbColor(M3EScrollbarTheme scrollbarTheme, M3EColorScheme scheme) {
+    final M3EScrollbarColors? customColors = widget.colors;
+    if (!widget.isInteractive) {
+      return widget.thumbColor ?? scrollbarTheme.idleThumbColor(scheme);
+    }
+    if (_isDragged) {
+      return customColors?.draggedThumbColor ??
+          scrollbarTheme.draggedThumbColor(scheme);
+    }
+    if (_isPressed) {
+      return customColors?.pressedThumbColor ??
+          scrollbarTheme.pressedThumbColor(scheme);
+    }
+    if (_isHoveringThumb) {
+      return customColors?.hoveredThumbColor ??
+          scrollbarTheme.hoveredThumbColor(scheme);
+    }
+    return customColors?.thumbColor ?? scrollbarTheme.idleThumbColor(scheme);
   }
 
   Widget _buildInteractionLayer(Listenable repaint) {

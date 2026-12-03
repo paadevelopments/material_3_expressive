@@ -1,6 +1,6 @@
 # Material 3 Expressive
 
-> Flutter UI library (v1.2.3) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
+> Flutter UI library (v1.2.4) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
 
 A faithful Flutter implementation of the [Material 3](https://m3.material.io/components) **Expressive** component set.
 

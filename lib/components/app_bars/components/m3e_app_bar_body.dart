@@ -50,7 +50,9 @@ class _M3EBarBody extends StatelessWidget {
     final double pad = padding.left;
     final int actionCount = actions?.length ?? 0;
     final double lead = leading == null ? titleInset : pad + 48;
-    final double trail = actionCount == 0 ? pad : pad + 48.0 * actionCount;
+    final double trail = actionCount == 0
+        ? titleInset
+        : pad + 48.0 * actionCount;
     final double shownExpand = expand.clamp(0.0, 1.0);
     final double boxTop =
         lerpDouble(0, topPadding + actionRow, shownExpand) ?? 0;

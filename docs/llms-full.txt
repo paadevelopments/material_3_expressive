@@ -1,6 +1,6 @@
 # Material 3 Expressive
 
-> Flutter UI library (v1.2.3) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
+> Flutter UI library (v1.2.4) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
 
 A faithful Flutter implementation of the
 [Material 3](https://m3.material.io/components) **Expressive** component set.
@@ -11,7 +11,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  material_3_expressive: ^1.2.3
+  material_3_expressive: ^1.2.4
 ```
 
 Then fetch it:
@@ -778,8 +778,8 @@ Keyboard: None; the scrollbar follows the scrollable's scrolling keys.
 
 Basic and full-screen dialogs. A basic dialog is **280–560** wide on
 **surface container high**, with **28** corners and **24** padding, over a
-**0.32** scrim. The headline and actions stay pinned while content scrolls.
-`showAdaptive` is full-screen below **600**. Customize it on `M3EDialogTheme`.
+**0.32** scrim. The headline is optional, and it and the actions stay pinned
+while content scrolls. `showAdaptive` is full-screen below **600**. Customize it on `M3EDialogTheme`.
 
 ```dart
 M3EDialog.show<void>(
@@ -1248,11 +1248,13 @@ widget for its M3E counterpart below. Callbacks keep the usual Flutter shapes
 | Flutter | M3E | Notes |
 | ------- | --- | ----- |
 | `Card` / `Card.filled` / `Card.outlined` | `M3ECard` | `variant: M3ECardVariant.elevated` (default), `.filled`, `.outlined`. Slots: `media`, `headline`, `supportingText`, `actions`. |
+| `Dismissible` | `M3ESwipeToDismissBox` | Pass a `M3ESwipeToDismissBoxState`, `content` and `backgroundContent`; `onDismiss` gets a `M3ESwipeToDismissBoxValue`. |
 | `CarouselView` | `M3ECarousel` | `type: M3ECarouselType.*`; children are `M3ECarouselItem`. |
 | `ListTile` | `M3EListItem` | `headline` and `supportingText` are `String`s; `leading` / `trailing` widgets. |
 | `ListView` of tiles | `M3EList` | `itemCount` + `itemBuilder`; `.scrollable` for a lazy list, `.sliver` for a `CustomScrollView`. |
 | `Divider` / `VerticalDivider` | `M3EDivider` | `axis: M3EDividerAxis.vertical` for vertical. |
-| `showDialog` + `AlertDialog` | `M3EDialog.show(context, dialog: M3EDialog(...))` | `title` is a `String`. Full-screen: `M3EDialog.showFullScreen`; adaptive: `M3EDialog.showAdaptive`. |
+| `Scrollbar` / `RawScrollbar` | `M3EScrollbar.nonInteractive` / `M3EScrollbar.interactive` | Takes the scrollable's `controller`. The interactive variant reports `onThumbDrag` and `onTrackPress` as a fraction; you scroll the controller. |
+| `showDialog` + `AlertDialog` | `M3EDialog.show(context, dialog: M3EDialog(...))` | `title` is an optional `String`. Full-screen: `M3EDialog.showFullScreen`; adaptive: `M3EDialog.showAdaptive`. |
 | `showModalBottomSheet` | `M3EBottomSheet.show(context, builder: ...)` | |
 | `BottomSheet` (persistent) | `M3EBottomSheet.standard` | Driven by `M3EBottomSheetController`. |
 | `Scaffold.endDrawer` used as a side panel | `M3ESideSheet.show` / `M3ESideSheetLayout` | |

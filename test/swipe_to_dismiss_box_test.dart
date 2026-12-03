@@ -77,6 +77,14 @@ Future<void> _dragBy(WidgetTester tester, double dx) async {
 }
 
 void main() {
+  _registerLayoutTests();
+  _registerDismissTests();
+  _registerDirectionTests();
+  _registerProgrammaticTests();
+  _registerValueTests();
+}
+
+void _registerLayoutTests() {
   testWidgets('background fills the box and content does not change layout', (
     WidgetTester tester,
   ) async {
@@ -140,7 +148,9 @@ void main() {
     await _dragBy(tester, 40);
     expect(state.settledValue, M3ESwipeToDismissBoxValue.settled);
   });
+}
 
+void _registerDismissTests() {
   testWidgets('crosses the threshold and dismisses start to end', (
     WidgetTester tester,
   ) async {
@@ -199,7 +209,9 @@ void main() {
     expect(state.settledValue, M3ESwipeToDismissBoxValue.startToEnd);
     expect(state.offset, 400);
   });
+}
 
+void _registerDirectionTests() {
   testWidgets('RTL flips logical dismiss directions', (
     WidgetTester tester,
   ) async {
@@ -263,7 +275,9 @@ void main() {
     await _dragBy(tester, -300);
     expect(state.settledValue, M3ESwipeToDismissBoxValue.endToStart);
   });
+}
 
+void _registerProgrammaticTests() {
   testWidgets('programmatic dismiss, snap and reset', (
     WidgetTester tester,
   ) async {
@@ -299,7 +313,9 @@ void main() {
       M3ESwipeToDismissBoxValue.startToEnd,
     ]);
   });
+}
 
+void _registerValueTests() {
   testWidgets('initial dismissed value anchors content and notifies', (
     WidgetTester tester,
   ) async {
