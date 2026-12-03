@@ -1248,11 +1248,13 @@ widget for its M3E counterpart below. Callbacks keep the usual Flutter shapes
 | Flutter | M3E | Notes |
 | ------- | --- | ----- |
 | `Card` / `Card.filled` / `Card.outlined` | `M3ECard` | `variant: M3ECardVariant.elevated` (default), `.filled`, `.outlined`. Slots: `media`, `headline`, `supportingText`, `actions`. |
+| `Dismissible` | `M3ESwipeToDismissBox` | Pass a `M3ESwipeToDismissBoxState`, `content` and `backgroundContent`; `onDismiss` gets a `M3ESwipeToDismissBoxValue`. |
 | `CarouselView` | `M3ECarousel` | `type: M3ECarouselType.*`; children are `M3ECarouselItem`. |
 | `ListTile` | `M3EListItem` | `headline` and `supportingText` are `String`s; `leading` / `trailing` widgets. |
 | `ListView` of tiles | `M3EList` | `itemCount` + `itemBuilder`; `.scrollable` for a lazy list, `.sliver` for a `CustomScrollView`. |
 | `Divider` / `VerticalDivider` | `M3EDivider` | `axis: M3EDividerAxis.vertical` for vertical. |
-| `showDialog` + `AlertDialog` | `M3EDialog.show(context, dialog: M3EDialog(...))` | `title` is a `String`. Full-screen: `M3EDialog.showFullScreen`; adaptive: `M3EDialog.showAdaptive`. |
+| `Scrollbar` / `RawScrollbar` | `M3EScrollbar.nonInteractive` / `M3EScrollbar.interactive` | Takes the scrollable's `controller`. The interactive variant reports `onThumbDrag` and `onTrackPress` as a fraction; you scroll the controller. |
+| `showDialog` + `AlertDialog` | `M3EDialog.show(context, dialog: M3EDialog(...))` | `title` is an optional `String`. Full-screen: `M3EDialog.showFullScreen`; adaptive: `M3EDialog.showAdaptive`. |
 | `showModalBottomSheet` | `M3EBottomSheet.show(context, builder: ...)` | |
 | `BottomSheet` (persistent) | `M3EBottomSheet.standard` | Driven by `M3EBottomSheetController`. |
 | `Scaffold.endDrawer` used as a side panel | `M3ESideSheet.show` / `M3ESideSheetLayout` | |

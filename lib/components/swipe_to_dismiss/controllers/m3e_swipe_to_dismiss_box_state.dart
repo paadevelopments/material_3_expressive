@@ -137,11 +137,7 @@ class M3ESwipeToDismissBoxState extends ChangeNotifier {
     if (_dragging || (_controller?.isAnimating ?? false)) {
       return;
     }
-    if (directionsChanged &&
-        ((_settledValue == M3ESwipeToDismissBoxValue.startToEnd &&
-                !_enableStartToEnd) ||
-            (_settledValue == M3ESwipeToDismissBoxValue.endToStart &&
-                !_enableEndToStart))) {
+    if (directionsChanged && !_isEnabled(_settledValue)) {
       _settleSilently(M3ESwipeToDismissBoxValue.settled);
       return;
     }
