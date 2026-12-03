@@ -1,6 +1,6 @@
 # Material 3 Expressive
 
-> Flutter UI library (v1.2.3) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
+> Flutter UI library (v1.2.4) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
 
 A faithful Flutter implementation of the
 [Material 3](https://m3.material.io/components) **Expressive** component set.
@@ -11,7 +11,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  material_3_expressive: ^1.2.3
+  material_3_expressive: ^1.2.4
 ```
 
 Then fetch it:
@@ -778,8 +778,8 @@ Keyboard: None; the scrollbar follows the scrollable's scrolling keys.
 
 Basic and full-screen dialogs. A basic dialog is **280–560** wide on
 **surface container high**, with **28** corners and **24** padding, over a
-**0.32** scrim. The headline and actions stay pinned while content scrolls.
-`showAdaptive` is full-screen below **600**. Customize it on `M3EDialogTheme`.
+**0.32** scrim. The headline is optional, and it and the actions stay pinned
+while content scrolls. `showAdaptive` is full-screen below **600**. Customize it on `M3EDialogTheme`.
 
 ```dart
 M3EDialog.show<void>(

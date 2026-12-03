@@ -65,7 +65,7 @@ flutter run
 
 ## Features
 
-- **44 widgets** across 39 component modules, covering Actions, Selection,
+- **46 widgets** across 41 component modules, covering Actions, Selection,
   Containment, Navigation, and Feedback (communication + text input).
 - **Direct component API** — construct each `M3E*` widget directly; enums and
   models are exported from a single library import. Action surfaces accept
@@ -89,7 +89,7 @@ flutter run
 
 ## Migrating to `material_ui`
 
-This package uses [`material_ui`](https://pub.dev/packages/material_ui) `^1.11.1`
+This package uses [`material_ui`](https://pub.dev/packages/material_ui) `^1.12.0`
 for Material widgets (`MaterialApp`, `ThemeData`, `ColorScheme`, and the rest of
 the Material library). **Do not import** `package:flutter/material.dart`.
 
@@ -130,23 +130,24 @@ Apps that still import `package:flutter/cupertino.dart` should switch those
 imports to `package:cupertino_ui/cupertino_ui.dart`. Like `material_ui`, it
 needs Flutter **3.47.0 or newer** (Dart **3.13.0+**).
 
-## What's new in 1.2.3
+## What's new in 1.2.4
 
-Summary of updates since 1.2.2 (details in [`CHANGELOG.md`](CHANGELOG.md)):
+Summary of updates since 1.2.3 (details in [`CHANGELOG.md`](CHANGELOG.md)):
 
-- **Dependencies** — `material_ui` raised to `^1.11.1`; Cupertino widgets
-  now come from [`cupertino_ui`](https://pub.dev/packages/cupertino_ui)
-  `^1.1.7` instead of `package:flutter/cupertino.dart`.
-- **Icon buttons** — semantics report the enabled state, and selection only
-  for toggle buttons.
-- **Search** — suggestions from an older query no longer replace the list for
-  a newer one.
-- **Text fields** — `M3ETextField` follows a new `controller` or `focusNode`
-  given at runtime, and keeps its text when a passed-in controller is removed.
-- **Sliders** — discrete `M3ERangeSlider` thumbs stay inside the range and no
-  longer snap past each other.
-- **Tabs** — fixed tab labels too long for their slot truncate with an
-  ellipsis, and primary tabs with an icon keep the label to one line.
+- **New components** — `M3EScrollbar` (expressive overlay scrollbar, themed
+  by `M3EScrollbarTheme`) and `M3ESwipeToDismissBox`.
+- **Dialogs** — `M3EDialog.title` is optional; a dialog without a headline
+  starts its content at the top padding.
+- **Menus** — the menu surface no longer shows an always-visible scrollbar.
+- **Dropdown menus** — closed menus are no longer kept in memory by their
+  focus listeners.
+- **Breaking** — the unused `emphasis` / `onEmphasis` roles were removed from
+  `M3EColorScheme`, and `emphasisContainer` / `emphasisContent` from
+  `M3EToolbarColors`. Use `primary` / `onPrimary` instead.
+- **Docs** — [`llms.txt`](https://paadevelopments.github.io/material_3_expressive/llms.txt)
+  and [`llms-full.txt`](https://paadevelopments.github.io/material_3_expressive/llms-full.txt)
+  for AI coding agents (see [Docs for AI coding agents](#docs-for-ai-coding-agents)).
+- **Dependencies** — `material_ui` raised to `^1.12.0`.
 
 ## Installation
 
@@ -154,7 +155,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  material_3_expressive: ^1.2.3
+  material_3_expressive: ^1.2.4
 ```
 
 Then fetch it:
