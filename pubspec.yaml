@@ -2,7 +2,7 @@ name: material_3_expressive
 description: >-
   A faithful Flutter implementation of the Material 3 Expressive component set,
   exposed as direct M3E component widgets.
-version: 1.2.4
+version: 1.2.5
 homepage: https://github.com/paadevelopments/material_3_expressive
 repository: https://github.com/paadevelopments/material_3_expressive
 issue_tracker: https://github.com/paadevelopments/material_3_expressive/issues
@@ -28,13 +28,13 @@ environment:
 
 dependencies:
   collection: ^1.19.1
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
   dynamic_color: ^2.1.0
   flutter:
     sdk: flutter
   material_new_shapes: ^1.0.0
-  material_ui: ^1.12.0
-  motor: ^1.1.0
+  material_ui: ^1.13.0
+  motor: ^2.0.0
 
 dev_dependencies:
   custom_lint: ^0.8.1

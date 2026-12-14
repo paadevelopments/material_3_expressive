@@ -393,7 +393,7 @@ class _M3ETextFieldState extends State<M3ETextField>
   }
 
   static SpringMotion _springOf(M3ESpring spring) =>
-      SpringMotion(spring.toDescription(), snapToEnd: true);
+      SpringMotion(spring.toDescription());
 
   M3ETextFieldTheme _fieldThemeOf(M3EThemeData theme) =>
       widget.theme ?? theme.textFieldTheme;
