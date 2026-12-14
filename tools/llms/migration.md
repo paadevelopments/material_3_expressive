@@ -94,7 +94,8 @@ widget for its M3E counterpart below. Callbacks keep the usual Flutter shapes
 | `RefreshIndicator` | `M3ERefreshIndicator` | Same `onRefresh` + `child` shape. |
 | `Tooltip` | `M3ETooltip` | `message` for a plain tooltip; `richTitle` and actions for a rich one. |
 | `ScaffoldMessenger.of(context).showSnackBar` | `M3ESnackbar.show(context, message: ...)` | `actionLabel` + `onAction` for an action. |
-| `TextField` / `TextFormField` | `M3ETextField` | `label` is a `String`; `variant: M3ETextFieldVariant.filled` (default) or `.outlined`. Built-in `showClearButton` and `showPasswordToggle`. |
+| `TextField` | `M3ETextField` | `label` is a `String`; `variant: M3ETextFieldVariant.filled` (default) or `.outlined`. Built-in `showClearButton` and `showPasswordToggle`. |
+| `TextFormField` | `M3ETextFormField` | Same parameters as `M3ETextField`, plus `validator`, `onSaved`, `initialValue` and `autovalidateMode`. `onSubmitted` is `onFieldSubmitted`. |
 | `SearchBar` | `M3ESearchBar` | |
 | `SearchAnchor` / `SearchAnchor.bar` | `M3ESearchAnchor` / `M3ESearchAnchor.bar` | Controller is `M3ESearchController`. |
 | `SliverAppBar` with a search field | `M3ESliverSearchBar` | |

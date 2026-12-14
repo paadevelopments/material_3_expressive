@@ -50,6 +50,8 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
   bool _errorIcon = true;
   bool _supportingOnFocus = false;
   bool _counter = false;
+  bool _form = false;
+  String? _saved;
   double _density = 0;
   String _label = 'Full name';
   String _supporting = 'As it appears on your ID';
@@ -59,6 +61,7 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
   String _placeholder = '';
 
   final TextEditingController _controller = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -80,7 +83,7 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
 
   String get _sample {
     final buffer = StringBuffer()
-      ..writeln('M3ETextField(')
+      ..writeln(_form ? 'M3ETextFormField(' : 'M3ETextField(')
       ..writeln('  label: ${playDartString(_label)},')
       ..writeln('  variant: M3ETextFieldVariant.${_variant.name},');
     void add(bool when, String line) {
@@ -95,6 +98,11 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
     add(!_enabled, 'enabled: false');
     add(_enabled && _readOnly, 'readOnly: true');
     add(_required, 'isRequired: true');
+    add(
+      _form,
+      "validator: (String? value) =>\n"
+      "      value == null || value.isEmpty ? 'Required' : null",
+    );
     add(_singleLine && _obscure, 'obscureText: true');
     add(_singleLine && _passwordToggle, 'showPasswordToggle: true');
     add(_showLeading, 'leading: const Icon(M3EIcons.search)');
@@ -137,7 +145,10 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
 
   @override
   List<PlaySnippet> get snippets => <PlaySnippet>[
-    PlaySnippet(label: 'Text field', code: '$kPlaySnippetImport\n\n$_sample'),
+    PlaySnippet(
+      label: _form ? 'Text form field' : 'Text field',
+      code: '$kPlaySnippetImport\n\n$_sample',
+    ),
   ];
 
   @override
@@ -150,7 +161,88 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
     ];
   }
 
-  Widget _buildField() {
+  Widget _buildField() => _form ? _buildForm() : _buildTextField();
+
+  static String? _requiredValidator(String? value) =>
+      value == null || value.isEmpty ? 'Required' : null;
+
+  void _submit() {
+    final FormState? form = _formKey.currentState;
+    if (form == null || !form.validate()) {
+      setState(() => _saved = null);
+      return;
+    }
+    form.save();
+  }
+
+  void _resetForm() {
+    _formKey.currentState?.reset();
+    setState(() => _saved = null);
+  }
+
+  Widget _buildForm() {
+    final bool obscure = _obscure && _lines == _LineMode.single;
+    return Form(
+      key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          M3ETextFormField(
+            controller: _controller,
+            validator: _requiredValidator,
+            onSaved: (String? value) => setState(() => _saved = value),
+            label: _label,
+            supportingText: _showError ? null : _supporting,
+            errorText: _showError ? _error : null,
+            showErrorIcon: _errorIcon,
+            variant: _variant,
+            enabled: _enabled,
+            readOnly: _enabled && _readOnly,
+            isRequired: _required,
+            obscureText: obscure,
+            showPasswordToggle: _passwordToggle && _lines == _LineMode.single,
+            leading: _showLeading ? const Icon(M3EIcons.search) : null,
+            trailing: _showTrailing ? const Icon(M3EIcons.mic) : null,
+            showClearButton: _clearButton,
+            supportingTextOnFocusOnly: _supportingOnFocus,
+            maxLength: _counter ? 20 : null,
+            prefixText: _nonEmpty(_prefix),
+            suffixText: _nonEmpty(_suffix),
+            placeholder: _nonEmpty(_placeholder),
+            maxLines: obscure ? 1 : _lines.maxLines,
+            minLines: obscure ? null : _lines.minLines,
+            density: _density.round(),
+            iconAlignment: _iconAlignment,
+            affixAlignment: _affixAlignment,
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: <Widget>[
+              M3EButton(
+                style: M3EButtonStyle.tonal,
+                onPressed: _submit,
+                child: const Text('Validate'),
+              ),
+              const SizedBox(width: 8),
+              M3EButton(
+                style: M3EButtonStyle.text,
+                onPressed: _resetForm,
+                child: const Text('Reset'),
+              ),
+            ],
+          ),
+          if (_saved != null) ...<Widget>[
+            const SizedBox(height: 8),
+            Text('Saved: ${playDartString(_saved!)}'),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTextField() {
     final bool obscure = _obscure && _lines == _LineMode.single;
     return M3ETextField(
       controller: _controller,
@@ -252,6 +344,15 @@ class _TextFieldsPlaygroundState extends PlaygroundState<TextFieldsPlayground> {
         label: 'Required',
         value: _required,
         onChanged: (bool v) => setState(() => _required = v),
+      ),
+      PlaySwitchItem(
+        label: 'Form field',
+        description: 'M3ETextFormField in a Form with a required validator',
+        value: _form,
+        onChanged: (bool v) => setState(() {
+          _form = v;
+          _saved = null;
+        }),
       ),
       PlaySwitchItem(
         label: 'Error',

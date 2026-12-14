@@ -134,6 +134,11 @@ needs Flutter **3.47.0 or newer** (Dart **3.13.0+**).
 
 Summary of updates since 1.2.4 (details in [`CHANGELOG.md`](CHANGELOG.md)):
 
+- **Text fields** — new `M3ETextFormField` for use in a `Form`, with
+  `validator`, `onSaved`, `initialValue` and `autovalidateMode`
+  ([#64](https://github.com/paadevelopments/material_3_expressive/issues/64)).
+  `M3ETextField.onChanged` now fires only when the text changes, not on
+  cursor or selection moves.
 - **Dependencies** — `material_ui` raised to `^1.13.0`, `cupertino_ui` to
   `^1.1.8`, and [`motor`](https://pub.dev/packages/motor) to `^2.0.0`.
 
@@ -1296,14 +1301,16 @@ M3ESnackbar.show(
 
 Keyboard: Escape dismisses it when focused.
 
-#### M3ETextField
+#### M3ETextField / M3ETextFormField
 
 Filled or outlined field, **56** tall with **4** corners, and a label that
 springs between the middle and the top. It supports icons, prefix and suffix
 text, a placeholder, supporting or error text, a counter, required and
 read-only fields, clear and password buttons, multi-line input and `density`
-(**0** to **-3**). Focus is **primary** and errors are **error**. Customize it
-on `M3ETextFieldTheme` and `M3ETextFieldColorTheme`.
+(**0** to **-3**). Focus is **primary** and errors are **error**.
+`M3ETextFormField` puts the same field in a `Form`, adding `validator`,
+`onSaved` and `initialValue`; a validation error shows in the error slot.
+Customize it on `M3ETextFieldTheme` and `M3ETextFieldColorTheme`.
 
 ```dart
 M3ETextField(
@@ -1318,6 +1325,12 @@ const M3ETextField(
   variant: M3ETextFieldVariant.outlined,
   obscureText: true,
   showPasswordToggle: true,
+);
+
+// Inside a Form; validate with formKey.currentState!.validate().
+M3ETextFormField(
+  label: 'Email',
+  validator: (value) => value!.isEmpty ? 'Required' : null,
 );
 ```
 

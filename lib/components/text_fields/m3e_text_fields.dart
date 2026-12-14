@@ -22,6 +22,7 @@ import 'utils/m3e_text_field_selection_controls.dart';
 
 export 'enums/m3e_text_field_slot_alignment.dart';
 export 'enums/m3e_text_field_variant.dart';
+export 'm3e_text_form_field.dart';
 export 'models/m3e_text_field_colors.dart';
 export 'models/m3e_text_field_states.dart';
 export 'styles/m3e_text_field_color_theme.dart';
@@ -156,7 +157,8 @@ class M3ETextField extends StatefulWidget {
   /// inputFormatters.
   final List<TextInputFormatter>? inputFormatters;
 
-  /// Called whenever the controller notifies.
+  /// Called when the text changes: typing, the clear button or a
+  /// programmatic edit. Cursor and selection moves alone do not call it.
   final ValueChanged<String>? onChanged;
 
   /// onSubmitted.
@@ -304,6 +306,8 @@ class _M3ETextFieldState extends State<M3ETextField>
   bool _hovered = false;
   bool _showFocusRing = false;
   bool _showSelectionHandles = false;
+  // Last text reported to onChanged, so selection-only changes are skipped.
+  late String _lastText;
   double? _floatTarget;
   M3ETextFieldColors? _fromColors;
   M3ETextFieldColors? _toColors;
@@ -341,6 +345,7 @@ class _M3ETextFieldState extends State<M3ETextField>
         (seed == null
             ? TextEditingController()
             : TextEditingController.fromValue(seed));
+    _lastText = _controller.text;
   }
 
   @override
@@ -493,7 +498,11 @@ class _M3ETextFieldState extends State<M3ETextField>
   }
 
   void _handleTextChange() {
-    widget.onChanged?.call(_controller.text);
+    final String text = _controller.text;
+    if (text != _lastText) {
+      _lastText = text;
+      widget.onChanged?.call(text);
+    }
     setState(_syncVisuals);
   }
 

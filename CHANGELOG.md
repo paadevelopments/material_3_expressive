@@ -1,5 +1,14 @@
 ## 1.2.5
 
+### Added
+
+* **Text fields:** new `M3ETextFormField`, an `M3ETextField` that takes part
+  in a `Form`. It adds `validator`, `onSaved`, `autovalidateMode`,
+  `forceErrorText` and `initialValue` (or a `controller`), shows validation
+  errors in the field's error slot ahead of `errorText`, and resets to its
+  starting text with `FormState.reset`
+  ([#64](https://github.com/paadevelopments/material_3_expressive/issues/64), thanks @Stefichen5).
+
 ### Changed
 
 * Raise `material_ui` to `^1.13.0`.
@@ -7,6 +16,9 @@
 * Raise `motor` to `^2.0.0`. Springs now settle exactly on their target by
   default, so the explicit `snapToEnd: true` in `M3ESwipeToDismissBox` and
   `M3ETextField` springs was dropped (no behavior change).
+* **Text fields:** `M3ETextField.onChanged` fires only when the text changes.
+  It no longer fires with unchanged text when only the cursor or selection
+  moves. Typing, the clear button and programmatic text changes still call it.
 
 ## 1.2.4
 
