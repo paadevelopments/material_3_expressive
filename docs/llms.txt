@@ -1,6 +1,6 @@
 # Material 3 Expressive
 
-> Flutter UI library (v1.2.4) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
+> Flutter UI library (v1.2.5) implementing the Material 3 Expressive component set as direct `M3E*` widgets from one import: `package:material_3_expressive/material_3_expressive.dart`.
 
 A faithful Flutter implementation of the [Material 3](https://m3.material.io/components) **Expressive** component set.
 
@@ -69,7 +69,7 @@ Setup: wrap the app in `M3EMaterialApp(data: M3EThemeData.light(seedColor: ...),
 - [M3ERefreshIndicator](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3erefreshindicator): Pull-to-refresh for scrollables that shows a contained `M3ELoadingIndicator`.
 - [M3ETooltip](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3etooltip): Plain tooltip (up to 200 wide, above the target) or rich tooltip (up to 320, with a title and actions).
 - [M3ESnackbar](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3esnackbar): Short message at the bottom, at least 48 tall and up to 600 wide, with an optional action and close button.
-- [M3ETextField](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3etextfield): Filled or outlined field, 56 tall with 4 corners, and a label that springs between the middle and the top.
+- [M3ETextField / M3ETextFormField](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3etextfield--m3etextformfield): Filled or outlined field, 56 tall with 4 corners, and a label that springs between the middle and the top.
 - [M3ESearchBar / M3ESearchAnchor / M3ESliverSearchBar](https://github.com/paadevelopments/material_3_expressive/blob/main/README.md#m3esearchbar--m3esearchanchor--m3esliversearchbar): 56 pill search bar on surface container high, 24 from its pane and 12 when focused, and a search view (contained or divided) that is full-screen below 600 and docked above.
 
 ## Optional

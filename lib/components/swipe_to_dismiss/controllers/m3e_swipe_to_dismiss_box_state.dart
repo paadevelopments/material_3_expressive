@@ -316,9 +316,7 @@ class M3ESwipeToDismissBoxState extends ChangeNotifier {
     final int id = ++_animationId;
     late final SingleMotionController controller;
     controller = SingleMotionController(
-      motion: const MaterialSpringMotion.expressiveSpatialDefault(
-        snapToEnd: true,
-      ),
+      motion: const MaterialSpringMotion.expressiveSpatialDefault(),
       vsync: vsync,
       initialValue: _offset,
     );

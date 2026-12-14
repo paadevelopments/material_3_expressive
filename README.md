@@ -89,7 +89,7 @@ flutter run
 
 ## Migrating to `material_ui`
 
-This package uses [`material_ui`](https://pub.dev/packages/material_ui) `^1.12.0`
+This package uses [`material_ui`](https://pub.dev/packages/material_ui) `^1.13.0`
 for Material widgets (`MaterialApp`, `ThemeData`, `ColorScheme`, and the rest of
 the Material library). **Do not import** `package:flutter/material.dart`.
 
@@ -117,7 +117,7 @@ through this package). Prefer those APIs rather than a local duplicate.
 
 ## Migrating to `cupertino_ui`
 
-This package uses [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) `^1.1.7`
+This package uses [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) `^1.1.8`
 for Cupertino widgets (`CupertinoApp`, `CupertinoButton`, the iOS text
 selection controls, and the rest of the Cupertino library). **Do not import**
 `package:flutter/cupertino.dart`.
@@ -130,24 +130,17 @@ Apps that still import `package:flutter/cupertino.dart` should switch those
 imports to `package:cupertino_ui/cupertino_ui.dart`. Like `material_ui`, it
 needs Flutter **3.47.0 or newer** (Dart **3.13.0+**).
 
-## What's new in 1.2.4
+## What's new in 1.2.5
 
-Summary of updates since 1.2.3 (details in [`CHANGELOG.md`](CHANGELOG.md)):
+Summary of updates since 1.2.4 (details in [`CHANGELOG.md`](CHANGELOG.md)):
 
-- **New components** — `M3EScrollbar` (expressive overlay scrollbar, themed
-  by `M3EScrollbarTheme`) and `M3ESwipeToDismissBox`.
-- **Dialogs** — `M3EDialog.title` is optional; a dialog without a headline
-  starts its content at the top padding.
-- **Menus** — the menu surface no longer shows an always-visible scrollbar.
-- **Dropdown menus** — closed menus are no longer kept in memory by their
-  focus listeners.
-- **Breaking** — the unused `emphasis` / `onEmphasis` roles were removed from
-  `M3EColorScheme`, and `emphasisContainer` / `emphasisContent` from
-  `M3EToolbarColors`. Use `primary` / `onPrimary` instead.
-- **Docs** — [`llms.txt`](https://paadevelopments.github.io/material_3_expressive/llms.txt)
-  and [`llms-full.txt`](https://paadevelopments.github.io/material_3_expressive/llms-full.txt)
-  for AI coding agents (see [Docs for AI coding agents](#docs-for-ai-coding-agents)).
-- **Dependencies** — `material_ui` raised to `^1.12.0`.
+- **Text fields** — new `M3ETextFormField` for use in a `Form`, with
+  `validator`, `onSaved`, `initialValue` and `autovalidateMode`
+  ([#64](https://github.com/paadevelopments/material_3_expressive/issues/64)).
+  `M3ETextField.onChanged` now fires only when the text changes, not on
+  cursor or selection moves.
+- **Dependencies** — `material_ui` raised to `^1.13.0`, `cupertino_ui` to
+  `^1.1.8`, and [`motor`](https://pub.dev/packages/motor) to `^2.0.0`.
 
 ## Installation
 
@@ -155,7 +148,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  material_3_expressive: ^1.2.4
+  material_3_expressive: ^1.2.5
 ```
 
 Then fetch it:
@@ -1308,14 +1301,16 @@ M3ESnackbar.show(
 
 Keyboard: Escape dismisses it when focused.
 
-#### M3ETextField
+#### M3ETextField / M3ETextFormField
 
 Filled or outlined field, **56** tall with **4** corners, and a label that
 springs between the middle and the top. It supports icons, prefix and suffix
 text, a placeholder, supporting or error text, a counter, required and
 read-only fields, clear and password buttons, multi-line input and `density`
-(**0** to **-3**). Focus is **primary** and errors are **error**. Customize it
-on `M3ETextFieldTheme` and `M3ETextFieldColorTheme`.
+(**0** to **-3**). Focus is **primary** and errors are **error**.
+`M3ETextFormField` puts the same field in a `Form`, adding `validator`,
+`onSaved` and `initialValue`; a validation error shows in the error slot.
+Customize it on `M3ETextFieldTheme` and `M3ETextFieldColorTheme`.
 
 ```dart
 M3ETextField(
@@ -1330,6 +1325,12 @@ const M3ETextField(
   variant: M3ETextFieldVariant.outlined,
   obscureText: true,
   showPasswordToggle: true,
+);
+
+// Inside a Form; validate with formKey.currentState!.validate().
+M3ETextFormField(
+  label: 'Email',
+  validator: (value) => value!.isEmpty ? 'Required' : null,
 );
 ```
 
