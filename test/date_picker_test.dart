@@ -30,6 +30,10 @@ void main() {
   testWidgets('M3EDatePicker.show returns null on cancel', _dialogCancel);
   testWidgets('M3EDatePicker.show returns date on confirm', _dialogConfirm);
   testWidgets('M3ECalendarDatePicker year mode renders', _yearMode);
+  testWidgets(
+    'M3ECalendarDatePicker opens a year whose matching day is not selectable',
+    _yearWithUnselectableDay,
+  );
   testWidgets('M3EDatePicker.showRange selects a range', _rangeSelection);
   testWidgets(
     'M3EDatePickerTheme overrides layout without ThemeData',
@@ -191,6 +195,36 @@ Future<void> _yearMode(WidgetTester tester) async {
   await tester.pumpAndSettle();
   expect(tester.takeException(), isNull);
   expect(find.text('2026'), findsWidgets);
+}
+
+Future<void> _yearWithUnselectableDay(WidgetTester tester) async {
+  final selected = <DateTime>[];
+  await tester.pumpWidget(
+    _host(
+      M3ECalendarDatePicker(
+        initialDate: DateTime(2026, 12, 16),
+        firstDate: DateTime(2020),
+        lastDate: DateTime(2030, 12, 31),
+        initialCalendarMode: M3EDatePickerMode.year,
+        selectableDayPredicate: (DateTime day) =>
+            day.weekday != DateTime.saturday && day.weekday != DateTime.sunday,
+        onDateChanged: selected.add,
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+
+  // December 16, 2028 is a Saturday.
+  await tester.tap(find.text('2028'));
+  await tester.pumpAndSettle();
+
+  expect(find.text('December 2028'), findsWidgets);
+  expect(selected, isEmpty);
+
+  await tester.tap(find.text('18'));
+  await tester.pumpAndSettle();
+
+  expect(selected, <DateTime>[DateTime(2028, 12, 18)]);
 }
 
 Future<void> _rangeSelection(WidgetTester tester) async {
