@@ -39,6 +39,7 @@ class _ListsPlaygroundState extends PlaygroundState<ListsPlayground> {
   M3EListSwipeEdge _dismissEdge = M3EListSwipeEdge.both;
   String _headline = 'Wireless charging';
   String _supporting = 'On · Fast charge enabled';
+  int _supportingLines = 2;
 
   void _setShowSelectedIcon(bool value) {
     setState(() {
@@ -62,6 +63,12 @@ class _ListsPlaygroundState extends PlaygroundState<ListsPlayground> {
   List<PlaySnippet> get snippets {
     final String headline = playDartString(_headline);
     final String supporting = playDartString(_supporting);
+    final String lines = _supportingLines == 2
+        ? ''
+        : '\n  supportingTextMaxLines: $_supportingLines,';
+    final String nestedLines = _supportingLines == 2
+        ? ''
+        : '\n      supportingTextMaxLines: $_supportingLines,';
     final String selectionFeature = _selection ? '\n  selection: true,' : '';
     final String features =
         '$selectionFeature${_reorder ? '\n  reorder: true,\n  onReorder: (int a, int b) {},' : ''}';
@@ -70,7 +77,7 @@ class _ListsPlaygroundState extends PlaygroundState<ListsPlayground> {
         '''
 M3EListItem(
   headline: $headline,
-  supportingText: $supporting,${_showLeading ? '\n  leading: const Icon(M3EIcons.schedule),' : ''}${_showTrailing ? '\n  trailing: const Icon(M3EIcons.chevron_right),' : ''}
+  supportingText: $supporting,$lines${_showLeading ? '\n  leading: const Icon(M3EIcons.schedule),' : ''}${_showTrailing ? '\n  trailing: const Icon(M3EIcons.chevron_right),' : ''}
   onTap: () {},${_containerTransform ? '\n  transform: const Text(\'Full screen destination\'),' : ''}
 );''',
       _ListKind.cardList =>
@@ -81,7 +88,7 @@ M3EList(
   itemBuilder: (BuildContext context, int index) {
     return M3EListItem(
       headline: $headline,
-      supportingText: $supporting,${_showLeading ? '\n      leading: const Icon(M3EIcons.inbox),' : ''}${_showTrailing ? '\n      trailing: const Icon(M3EIcons.chevron_right),' : ''}${_containerTransform ? '\n      transform: const Text(\'Full screen destination\'),' : ''}
+      supportingText: $supporting,$nestedLines${_showLeading ? '\n      leading: const Icon(M3EIcons.inbox),' : ''}${_showTrailing ? '\n      trailing: const Icon(M3EIcons.chevron_right),' : ''}${_containerTransform ? '\n      transform: const Text(\'Full screen destination\'),' : ''}
     );
   },
 );''',
@@ -161,6 +168,7 @@ M3EList(${_selection ? '\n  selection: true,' : ''}${_reorder ? '\n  reorder: tr
       selected: _selected,
       headline: _headline,
       supporting: _supporting,
+      supportingLines: _supportingLines,
       swipeMode: _swipeMode,
       dismissEdge: _dismissEdge,
     );
@@ -199,6 +207,14 @@ M3EList(${_selection ? '\n  selection: true,' : ''}${_reorder ? '\n  reorder: tr
             value: _supporting,
             onChanged: (String v) => setState(() => _supporting = v),
           ),
+          if (_kind == _ListKind.item || _kind == _ListKind.cardList)
+            PlayEnumChoice<int>(
+              label: 'Supporting lines',
+              value: _supportingLines,
+              values: const <int>[1, 2, 3],
+              labelOf: (int v) => '$v',
+              onChanged: (int v) => setState(() => _supportingLines = v),
+            ),
           PlaySwitchItem(
             label: 'Leading',
             value: _showLeading,
@@ -383,6 +399,7 @@ class _ListDemoHost extends StatefulWidget {
     required this.selected,
     required this.headline,
     required this.supporting,
+    required this.supportingLines,
     required this.swipeMode,
     required this.dismissEdge,
   });
@@ -408,6 +425,7 @@ class _ListDemoHost extends StatefulWidget {
   final bool selected;
   final String headline;
   final String supporting;
+  final int supportingLines;
   final M3EListSwipeMode swipeMode;
   final M3EListSwipeEdge dismissEdge;
 
@@ -479,6 +497,7 @@ class _ListDemoHostState extends State<_ListDemoHost> {
             _ItemPreview(
               headline: '${widget.headline} ${i + 1}',
               supporting: widget.supporting,
+              supportingLines: widget.supportingLines,
               showLeading: widget.showLeading,
               showTrailing: widget.showTrailing,
               selected: widget.selected && i == 0,
@@ -519,6 +538,7 @@ class _ListDemoHostState extends State<_ListDemoHost> {
       _ListKind.cardList => _CardListPreview(
         headline: widget.headline,
         supporting: widget.supporting,
+        supportingLines: widget.supportingLines,
         variant: widget.variant,
         showLeading: widget.showLeading,
         showTrailing: widget.showTrailing,
@@ -597,6 +617,7 @@ class _ItemPreview extends StatelessWidget {
   const _ItemPreview({
     required this.headline,
     required this.supporting,
+    required this.supportingLines,
     required this.showLeading,
     required this.showTrailing,
     required this.selected,
@@ -607,6 +628,7 @@ class _ItemPreview extends StatelessWidget {
 
   final String headline;
   final String supporting;
+  final int supportingLines;
   final bool showLeading;
   final bool showTrailing;
   final bool selected;
@@ -619,6 +641,7 @@ class _ItemPreview extends StatelessWidget {
     return M3EListItem(
       headline: headline,
       supportingText: supporting,
+      supportingTextMaxLines: supportingLines,
       trailingText: '32',
       leading: showLeading ? const Icon(M3EIcons.schedule) : null,
       trailing: showTrailing ? const Icon(M3EIcons.chevron_right) : null,
@@ -635,6 +658,7 @@ class _CardListPreview extends StatelessWidget {
   const _CardListPreview({
     required this.headline,
     required this.supporting,
+    required this.supportingLines,
     required this.variant,
     required this.showLeading,
     required this.showTrailing,
@@ -650,6 +674,7 @@ class _CardListPreview extends StatelessWidget {
 
   final String headline;
   final String supporting;
+  final int supportingLines;
   final M3ECardVariant variant;
   final bool showLeading;
   final bool showTrailing;
@@ -684,6 +709,7 @@ class _CardListPreview extends StatelessWidget {
         return M3EListItem(
           headline: '$headline $id',
           supportingText: supporting,
+          supportingTextMaxLines: supportingLines,
           trailingText: '32',
           leading: showLeading ? const Icon(M3EIcons.inbox) : null,
           trailing: showTrailing ? const Icon(M3EIcons.chevron_right) : null,

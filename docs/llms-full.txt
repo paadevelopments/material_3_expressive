@@ -620,13 +620,16 @@ Keyboard: Tab or arrows move between items. Space or Enter opens one.
 
 List row with a headline, supporting text, and leading and trailing slots.
 Rows are **56**, **72** and **88** tall for one, two and three lines, with
-**16** side padding. `variant` and `border` style a standalone row. Customize
-it on `M3EListItemTheme`.
+**16** side padding. Supporting text shows up to **2** lines by default; set
+`supportingTextMaxLines` per row or `supportingMaxLines` on the theme.
+`variant` and `border` style a standalone row. Customize it on
+`M3EListItemTheme`.
 
 ```dart
 M3EListItem(
   headline: 'Wireless charging',
   supportingText: 'On · Fast charge enabled',
+  supportingTextMaxLines: 1, // optional, defaults to 2
   leading: const Icon(M3EIcons.schedule),
   trailing: const Icon(M3EIcons.chevron_right),
   onTap: () {},

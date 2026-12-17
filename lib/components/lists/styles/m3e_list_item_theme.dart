@@ -21,6 +21,7 @@ class M3EListItemTheme extends _M3EListItemThemeFields
     this.minHeight = 56,
     this.twoLineHeight = 72,
     this.threeLineHeight = 88,
+    this.supportingMaxLines = 2,
     this.iconSize = 20,
     this.baselineIconSize = 24,
     this.gap = 12,
@@ -64,7 +65,7 @@ class M3EListItemTheme extends _M3EListItemThemeFields
     this.dividerColor,
     this.focusIndicatorColor,
     this.stateLayerColor,
-  });
+  }) : assert(supportingMaxLines >= 1, 'supportingMaxLines must be at least 1');
 
   /// defaults.
 
@@ -96,6 +97,11 @@ class M3EListItemTheme extends _M3EListItemThemeFields
 
   /// Three-line container height.
   final double threeLineHeight;
+
+  /// Default line limit for supporting text before it ellipsizes.
+  ///
+  /// `M3EListItem.supportingTextMaxLines` overrides it per row.
+  final int supportingMaxLines;
 
   /// Expressive leading and trailing icon size.
   final double iconSize;
@@ -333,6 +339,7 @@ class M3EListItemTheme extends _M3EListItemThemeFields
     double? minHeight,
     double? twoLineHeight,
     double? threeLineHeight,
+    int? supportingMaxLines,
     double? iconSize,
     double? baselineIconSize,
     double? gap,
@@ -389,6 +396,7 @@ class M3EListItemTheme extends _M3EListItemThemeFields
       minHeight: minHeight ?? this.minHeight,
       twoLineHeight: twoLineHeight ?? this.twoLineHeight,
       threeLineHeight: threeLineHeight ?? this.threeLineHeight,
+      supportingMaxLines: supportingMaxLines ?? this.supportingMaxLines,
       iconSize: iconSize ?? this.iconSize,
       baselineIconSize: baselineIconSize ?? this.baselineIconSize,
       gap: gap ?? this.gap,

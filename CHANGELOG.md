@@ -1,3 +1,13 @@
+## Unreleased
+
+### Added
+
+* **Lists:** `M3EListItem.supportingTextMaxLines` sets how many lines the
+  supporting text shows before it ellipsizes. Null falls back to the new
+  `M3EListItemTheme.supportingMaxLines`, which defaults to 2 (no behavior
+  change)
+  ([#66](https://github.com/paadevelopments/material_3_expressive/issues/66), thanks @the-asherbrook-06).
+
 ## 1.2.5
 
 ### Added

@@ -87,6 +87,7 @@ class M3EListItem extends StatelessWidget {
   const M3EListItem({
     required this.headline,
     this.supportingText,
+    this.supportingTextMaxLines,
     this.overline,
     this.trailingText,
     this.leading,
@@ -103,13 +104,21 @@ class M3EListItem extends StatelessWidget {
     this.swipe,
     this.expanded,
     super.key,
-  });
+  }) : assert(
+         supportingTextMaxLines == null || supportingTextMaxLines > 0,
+         'supportingTextMaxLines must be at least 1',
+       );
 
   /// headline.
   final String headline;
 
   /// supportingText.
   final String? supportingText;
+
+  /// Line limit for [supportingText] before it ellipsizes.
+  ///
+  /// Null uses [M3EListItemTheme.supportingMaxLines] (2 by default).
+  final int? supportingTextMaxLines;
 
   /// overline.
   final String? overline;
@@ -522,7 +531,7 @@ class M3EListItem extends StatelessWidget {
               scheme,
               selected: rowSelected,
             ),
-            maxLines: 2,
+            maxLines: supportingTextMaxLines ?? itemTheme.supportingMaxLines,
             overflow: TextOverflow.ellipsis,
           ),
       ],
